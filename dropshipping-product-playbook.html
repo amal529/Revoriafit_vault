@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook — البحث عن منتج رابح</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --sage: #6b8f71;
+    --sage-light: #a8c5ac;
+    --sage-dark: #3d5c42;
+    --cream: #f7f3ed;
+    --warm: #faf8f4;
+    --gold: #c9a84c;
+    --gold-light: #f0e0b0;
+    --red: #c0614a;
+    --border: #e2dbd0;
+    --mid: #666;
+    --soft: #999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--sage-dark);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Meta strip */
+  .meta-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    padding: 1rem 1.5rem;
+    text-align: center;
+    border-left: 1px solid var(--border);
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .meta-item:last-child { border-left: none; }
+
+  .meta-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 0.3rem;
+  }
+
+  .meta-value {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+  }
+
+  /* Content */
+  .content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Section header */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1rem;
+  }
+
+  .section-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--sage-dark);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .section-subtitle {
+    font-size: 0.75rem;
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  /* Card */
+  .card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card p, .card li {
+    font-size: 0.88rem;
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .card ul {
+    padding-right: 1.2rem;
+    margin-top: 0.4rem;
+  }
+
+  .card li {
+    margin-bottom: 0.3rem;
+  }
+
+  /* Step card */
+  .step-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .step-tool {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--sage-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 0.4rem;
+    border: 1px solid var(--border);
+  }
+
+  /* Decision card */
+  .decision-card {
+    background: white;
+    border-radius: 14px;
+    border-right: 4px solid var(--gold);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .decision-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .decision-text {
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .decision-reason {
+    font-size: 0.8rem;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  /* Warning card */
+  .warning-card {
+    background: #fdf4f1;
+    border-radius: 14px;
+    border-right: 4px solid var(--red);
+    border-top: 1px solid #f0d5ce;
+    border-bottom: 1px solid #f0d5ce;
+    border-left: 1px solid #f0d5ce;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .warning-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.4rem;
+  }
+
+  .warning-text {
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  /* Formula */
+  .formula {
+    background: var(--sage-dark);
+    color: white;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+
+  .formula-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .formula-main {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.8;
+  }
+
+  .formula-highlight {
+    color: var(--gold-light);
+    font-size: 1.1rem;
+  }
+
+  /* Prompt box */
+  .prompt-box {
+    background: #1a1a2e;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+
+  .prompt-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .prompt-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Two col */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+    .meta-strip { flex-direction: column; }
+    .meta-item { border-left: none; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: 1.5rem; }
+  }
+
+  /* Green card */
+  .green-card {
+    background: #f0f7f1;
+    border-radius: 14px;
+    border: 1px solid #c5dfc8;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .green-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .green-text {
+    font-size: 0.85rem;
+    color: #3d5c42;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-left: 0.3rem;
+  }
+
+  .tag-fixed { background: #e8f0e9; color: var(--sage-dark); }
+  .tag-custom { background: var(--gold-light); color: #7a5c1a; }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-tag">Dropshipping Playbook · RevoriaFit</div>
+  <h1>البحث عن منتج رابح<br>وتجهيزه للبيع</h1>
+  <p>الخطوات الكاملة من الصفر حتى صفحة المنتج — قابلة للتكرار على أي نيش</p>
+</div>
+
+<!-- Meta -->
+<div class="meta-strip">
+  <div class="meta-item">
+    <div class="meta-label">نوع المهمة</div>
+    <div class="meta-value">Product Research</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">النيش</div>
+    <div class="meta-value">Wellness · Women</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">السوق المستهدف</div>
+    <div class="meta-value">🇺🇸 United States</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">الأدوات المجانية</div>
+    <div class="meta-value">Google Trends · FB Ads · CJ</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- 1. نقطة البداية -->
+  <div class="section-header">
+    <div class="section-num">١</div>
+    <div>
+      <div class="section-title">نقطة البداية</div>
+      <div class="section-subtitle">ما اللي عندك قبل تبدئي</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ ما تحتاجيه قبل البحث</div>
+    <ul>
+      <li>متجر Shopify مربوط بدومين</li>
+      <li>حساب CJdropshipping أو Zendrop</li>
+      <li>تعريف واضح للـ niche والـ target customer</li>
+      <li>معرفة السوق المستهدف (US في هاد الحالة)</li>
+      <li>ميزانية شهرية واضحة (Shopify + supplier)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ تعريف المنتج الرابح</div>
+    <p>منتج رابح = <strong>طلب موجود + منافسة معقولة + هامش ربح كافٍ + قابل للشحن + يناسب الـ brand</strong></p>
+  </div>
+
+  <!-- 2. معايير التحقق -->
+  <div class="section-header">
+    <div class="section-num">٢</div>
+    <div>
+      <div class="section-title">معايير التحقق — الـ Checklist</div>
+      <div class="section-subtitle">10 معايير موزعة على 5 محاور</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">📈 الطلب والترند</div>
+      <ul>
+        <li>Google Trends — خط صاعد أو مستقر</li>
+        <li>Amazon — +500 review على الأقل</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">📣 الإعلانات</div>
+      <ul>
+        <li>Facebook Ad Library — إعلانات نشطة</li>
+        <li>منافسة معقولة — مش Walmart</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">📦 المنتج</div>
+      <ul>
+        <li>يحل مشكلة واضحة</li>
+        <li>قابل للشرح في 30 ثانية</li>
+        <li>سعر بيع $25–$75</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🚚 اللوجستيك</div>
+      <ul>
+        <li>شحن لـ US أقل من $16</li>
+        <li>مورد بتقييم 4.5+ على CJ/Zendrop</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💚 التوافق مع الـ Brand</div>
+    <p>المنتج يتكلم مع الـ target customer مباشرة ويناسب جماليات وقيم المتجر</p>
+  </div>
+
+  <div class="green-card">
+    <div class="green-title">الحكم النهائي:</div>
+    <div class="green-text">
+      🚀 8-10 = اندمجي فيه &nbsp;|&nbsp;
+      🟡 5-7 = تحققي أكثر &nbsp;|&nbsp;
+      🛑 أقل من 5 = توقفي
+    </div>
+  </div>
+
+  <!-- 3. خطوات البحث -->
+  <div class="section-header">
+    <div class="section-num">٣</div>
+    <div>
+      <div class="section-title">خطوات البحث بالترتيب</div>
+      <div class="section-subtitle">اتبعي هاد الترتيب بالضبط</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🔍</div>
+    <div class="step-body">
+      <div class="step-title">الخطوة 1 — تحقق من الطلب على Amazon</div>
+      <div class="step-desc">ابحثي على amazon.com (مش .fr أو .co.uk) عن المنتج. شوفي عدد الـ reviews وشارة Best Seller وعدد النتائج الكلية فوق الصفحة.</div>
+      <span class="step-tool">amazon.com</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">📈</div>
+    <div class="step-body">
+      <div class="step-title">الخطوة 2 — تحقق من الترند</div>
+      <div class="step-desc">Google Trends → US → آخر 12 شهر. الخط لازم يكون صاعد أو مستقر — الهابط = تجنبي.</div>
+      <span class="step-tool">Google Trends</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">📣</div>
+    <div class="step-body">
+      <div class="step-title">الخطوة 3 — تحقق من الإعلانات</div>
+      <div class="step-desc">Facebook Ad Library → United States → All ads → ابحثي عن المنتج. وجود إعلانات = منتج مربح. شوفي حجم الصفحات المعلِنة — إذا كلها صغيرة = فرصة.</div>
+      <span class="step-tool">facebook.com/ads/library</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">💰</div>
+    <div class="step-body">
+      <div class="step-title">الخطوة 4 — تحقق من الهامش على CJ أو Zendrop</div>
+      <div class="step-desc">ابحثي عن المنتج وشوفي: سعر المنتج + تكلفة الشحن لـ US = التكلفة الكاملة. الهدف: هامش ربح 35%+ بعد الإعلانات.</div>
+      <span class="step-tool">CJdropshipping</span>
+      <span class="step-tool">Zendrop</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🎯</div>
+    <div class="step-body">
+      <div class="step-title">الخطوة 5 — قيّمي التوافق مع الـ Brand</div>
+      <div class="step-desc">هل المنتج يتكلم مع الـ target customer؟ هل يناسب جماليات المتجر؟ هل يمكن تصويره بشكل lifestyle؟</div>
+      <span class="step-tool">Brand Check</span>
+    </div>
+  </div>
+
+  <!-- 4. حساب السعر -->
+  <div class="section-header">
+    <div class="section-num">٤</div>
+    <div>
+      <div class="section-title">تحديد سعر البيع</div>
+      <div class="section-subtitle">المعادلة الصحيحة</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div class="formula-label">معادلة تحديد السعر</div>
+    <div class="formula-main">
+      تكلفة المنتج + شحن = <span class="formula-highlight">X</span><br>
+      X + تكلفة إعلانات مقدرة ($8–12) = <span class="formula-highlight">التكلفة الحقيقية</span><br>
+      سعر البيع = التكلفة الحقيقية × 1.6 على الأقل
+    </div>
+  </div>
+
+  <div class="formula" style="background: #2a4a2e;">
+    <div class="formula-label">Break Even Point</div>
+    <div class="formula-main">
+      Break Even = سعر البيع − تكلفة المنتج والشحن<br>
+      <span class="formula-highlight">هاد الرقم هو أقصى ما تصرفيه على إعلان لجلب sale واحد</span>
+    </div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">قرار التسعير</div>
+    <div class="decision-text">استخدمي أرقام نفسية: $49.99 بدل $50، $39.99 بدل $40</div>
+    <div class="decision-reason">الزبونة تحس بأنها دفعت أقل — هاد يرفع معدل التحويل</div>
+  </div>
+
+  <!-- 5. اختيار المورد -->
+  <div class="section-header">
+    <div class="section-num">٥</div>
+    <div>
+      <div class="section-title">اختيار المورد الصح</div>
+      <div class="section-subtitle">CJ vs Zendrop</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">CJdropshipping</div>
+      <ul>
+        <li>مجاني تماماً ✅</li>
+        <li>اختيار واسع</li>
+        <li>شحن 7-15 يوم</li>
+        <li>مناسب للبداية</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Zendrop</div>
+      <ul>
+        <li>$39-79/شهر</li>
+        <li>صور احترافية جاهزة ✅</li>
+        <li>Warehouse أمريكي = 3-5 أيام ✅</li>
+        <li>شكاوى أقل = reviews أحسن ✅</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">متى تختاري Zendrop</div>
+    <div class="decision-text">إذا كانت الصور الجاهزة + سرعة الشحن تساوي التكلفة الشهرية</div>
+    <div class="decision-reason">الاستثمار في الوقت والجودة يقلل شكاوى الزبائن ويرفع قيمة المتجر على Flippa</div>
+  </div>
+
+  <!-- 6. كتابة صفحة المنتج -->
+  <div class="section-header">
+    <div class="section-num">٦</div>
+    <div>
+      <div class="section-title">كتابة صفحة المنتج</div>
+      <div class="section-subtitle">الهيكل الصح للـ Description</div>
+    </div>
+  </div>
+
+  <div class="warning-card">
+    <div class="warning-label">تجنبي هاد الأخطاء</div>
+    <div class="warning-text">❌ لا تستخدمي description المورد مباشرة — مكتوب لـ catalog مش لـ customer<br>❌ لا تذكري أسماء تقنية غريبة على الزبونة الأمريكية<br>❌ لا تكوني بارد وتقني — البيع عاطفي</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ هيكل الـ Description المثالي</div>
+    <ul>
+      <li><strong>Hook:</strong> سؤال يلمس المشكلة مباشرة</li>
+      <li><strong>Promise:</strong> الحل اللي يقدمه المنتج</li>
+      <li><strong>How it works:</strong> آلية عمل بسيطة</li>
+      <li><strong>What's included:</strong> محتويات الـ set</li>
+      <li><strong>Benefits list:</strong> نتائج ملموسة بـ ✦</li>
+      <li><strong>How to use:</strong> تعليمات بسيطة</li>
+      <li><strong>Who it's for:</strong> الـ target customer بالاسم</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ التون المناسب لـ Wellness Brand للمرأة</div>
+    <p>قوي + أنثوي + نظيف + علمي بشوية — مش dramatic ومش medical بارد. يحكي مع المرأة مباشرة كأنك صديقتها اللي تفهمها.</p>
+  </div>
+
+  <!-- 7. إعداد المتجر -->
+  <div class="section-header">
+    <div class="section-num">٧</div>
+    <div>
+      <div class="section-title">إعداد المتجر على Shopify</div>
+      <div class="section-subtitle">الترتيب الصح</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🎨</div>
+    <div class="step-body">
+      <div class="step-title">اختيار الـ Theme</div>
+      <div class="step-desc">للـ wellness brand: <strong>Craft</strong> (أنثوي + premium) أو <strong>Dawn</strong> (minimalist + سريع). Craft أنسب لبrand اللي تبيع إحساس مش فقط منتج.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🤖</div>
+    <div class="step-body">
+      <div class="step-title">AI Store Builder Prompt</div>
+      <div class="step-desc">استخدمي الـ prompt المخصص لـ RevoriaFit لتخصيص المتجر بسرعة.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">📦</div>
+    <div class="step-body">
+      <div class="step-title">إضافة المنتج أولاً</div>
+      <div class="step-desc">أضيفي الـ hero product قبل أي شي آخر — المتجر الخاوي ما عندو معنى. المنتج الأول هو القلب اللي يبني عليه كلشي.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 8. القرارات المهمة -->
+  <div class="section-header">
+    <div class="section-num">٨</div>
+    <div>
+      <div class="section-title">القرارات المهمة في هاد العملية</div>
+      <div class="section-subtitle">اللي اتعلمناه من التجربة</div>
+    </div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">قرار: CJ vs Zendrop</div>
+    <div class="decision-text">إذا المنتج متوفر على الاثنين — قارني التكلفة الكاملة (منتج + شحن) وجودة الصور</div>
+    <div class="decision-reason">الصورة الجيدة = نصف البيع في الدروبشيبينج، خصوصاً للمرأة اللي تشتري إحساس</div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">قرار: Set vs منتج وحده</div>
+    <div class="decision-text">دايماً فضلي الـ Set على المنتج الفرد</div>
+    <div class="decision-reason">سعر بيع أعلى + قيمة مُدركة أكبر + هامش ربح أحسن</div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">قرار: متى تتركي منتج</div>
+    <div class="decision-text">إذا الشحن أغلى من المنتج نفسه = هاد علامة حمراء</div>
+    <div class="decision-reason">ابحثي عن نفس المنتج بكلمات مختلفة أو من warehouse أمريكي</div>
+  </div>
+
+  <div class="warning-card">
+    <div class="warning-label">ما اشتغلش في هاد العملية</div>
+    <div class="warning-text">
+      ❌ البحث على Amazon.fr بدل .com — الأرقام مختلفة تماماً<br>
+      ❌ اختيار منتج رخيص جداً (+$2) — جودة ضعيفة = شكاوى<br>
+      ❌ استخدام description المورد مباشرة — مكتوب لـ catalog<br>
+      ❌ الاعتماد على فيلتر واحد فقط على CJ — جربي كلمات بحث مختلفة
+    </div>
+  </div>
+
+  <!-- 9. الـ Prompt الجاهز -->
+  <div class="section-header">
+    <div class="section-num">٩</div>
+    <div>
+      <div class="section-title">الـ Prompt الجاهز للاستخدام</div>
+      <div class="section-subtitle">انسخيه في chat جديد</div>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Prompt — بحث عن منتج رابح</div>
+    <div class="prompt-text">
+      أنا عندي متجر Shopify dropshipping اسمه [اسم المتجر] في نيش [النيش] للنساء الأمريكيات.<br><br>
+      أبغي تساعدني نبحث عن منتج رابح باستخدام هاد الأدوات المجانية فقط: Google Trends، Facebook Ad Library، و[CJ/Zendrop].<br><br>
+      الـ target customer: [وصف الزبونة]<br>
+      السوق: US<br>
+      نطاق سعر البيع المستهدف: $[X]–$[Y]<br><br>
+      خذني خطوة خطوة: أولاً تحقق من الطلب على Amazon، بعد Trends، بعد Ads، بعد التكلفة والهامش. في كل خطوة قوليلي بالضبط شن نكتب وشن نبحث عنه، وكيفاش نفسر النتائج.
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Prompt — كتابة Description</div>
+    <div class="prompt-text">
+      اكتبيلي product description لـ [اسم المنتج] للمتجر [اسم المتجر].<br><br>
+      Brand identity: [وصف موجز للـ brand]<br>
+      Target customer: [وصف الزبونة]<br>
+      المشكلة اللي يحلها: [المشكلة]<br>
+      ما يشمله: [محتويات المنتج]<br><br>
+      التون: قوي + أنثوي + نظيف — يحكي مع المرأة مباشرة، يلمس المشكلة، يعطي الحل، ويعدد النتائج الملموسة. مش dramatic ومش medical بارد.
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Prompt — Shopify AI Store Builder</div>
+    <div class="prompt-text">
+      I'm building a wellness and fitness recovery store for women called [Store Name]. The brand is clean, feminine, and empowering — not loud or aggressive.<br><br>
+      The color palette should feel calm and natural: [colors]. Avoid bright colors or generic pink.<br><br>
+      The store sells [niche] products — starting with [hero product].<br><br>
+      I want: a hero section with a strong headline and CTA button, a clean product grid, minimal navigation, and a feminine but powerful overall feel — like a premium wellness brand. Fonts should be elegant and modern. Layout should be spacious and breathable.
+    </div>
+  </div>
+
+  <!-- 10. ما يثبت وما يتغير -->
+  <div class="section-header">
+    <div class="section-num">١٠</div>
+    <div>
+      <div class="section-title">ما يثبت وما يتغير</div>
+      <div class="section-subtitle">لكل منتج جديد</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="green-card">
+      <div class="green-title">يثبت دايماً <span class="tag tag-fixed">FIXED</span></div>
+      <div class="green-text">
+        ✦ ترتيب خطوات البحث<br>
+        ✦ معايير الـ checklist الـ 10<br>
+        ✦ معادلة حساب السعر<br>
+        ✦ هيكل الـ Description<br>
+        ✦ تون الكتابة للـ brand<br>
+        ✦ أولوية الـ Set على الفرد
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">يتغير لكل منتج <span class="tag tag-custom">CUSTOM</span></div>
+      <ul>
+        <li>كلمات البحث على كل أداة</li>
+        <li>المورد المختار (CJ أو Zendrop)</li>
+        <li>سعر البيع والهامش</li>
+        <li>محتوى الـ Description</li>
+        <li>الألوان المتاحة</li>
+        <li>المشكلة اللي يحلها</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Summary -->
+  <div class="formula">
+    <div class="formula-label">الـ Playbook في سطر واحد</div>
+    <div class="formula-main">
+      Amazon ← Google Trends ← FB Ads ← CJ/Zendrop ← Checklist ← سعر ← Description ← Shopify
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
