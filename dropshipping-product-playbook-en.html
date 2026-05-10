@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook — Winning Product Research</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --sage: #6b8f71;
+    --sage-light: #a8c5ac;
+    --sage-dark: #3d5c42;
+    --cream: #f7f3ed;
+    --gold: #c9a84c;
+    --gold-light: #f0e0b0;
+    --red: #c0614a;
+    --border: #e2dbd0;
+    --mid: #666;
+    --soft: #999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .hero {
+    background: var(--sage-dark);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: 2.2rem;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .meta-strip {
+    display: flex;
+    justify-content: center;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    padding: 1rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .meta-item:last-child { border-right: none; }
+
+  .meta-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 0.3rem;
+  }
+
+  .meta-value {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+  }
+
+  .content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1rem;
+  }
+
+  .section-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--sage-dark);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .section-subtitle {
+    font-size: 0.75rem;
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .card p, .card li {
+    font-size: 0.88rem;
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .card ul {
+    padding-left: 1.2rem;
+    margin-top: 0.4rem;
+  }
+
+  .card li { margin-bottom: 0.3rem; }
+
+  .step-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .step-tool {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--sage-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 0.4rem;
+    border: 1px solid var(--border);
+    margin-right: 0.3rem;
+  }
+
+  .decision-card {
+    background: white;
+    border-radius: 14px;
+    border-left: 4px solid var(--gold);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .decision-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .decision-text {
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .decision-reason {
+    font-size: 0.8rem;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  .warning-card {
+    background: #fdf4f1;
+    border-radius: 14px;
+    border-left: 4px solid var(--red);
+    border-top: 1px solid #f0d5ce;
+    border-bottom: 1px solid #f0d5ce;
+    border-right: 1px solid #f0d5ce;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .warning-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.4rem;
+  }
+
+  .warning-text {
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+
+  .formula {
+    background: var(--sage-dark);
+    color: white;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+
+  .formula-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .formula-main {
+    font-size: 1rem;
+    font-weight: 500;
+    color: white;
+    line-height: 1.9;
+  }
+
+  .formula-highlight {
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .prompt-box {
+    background: #1a1a2e;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .prompt-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .prompt-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.8;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+    .meta-strip { flex-direction: column; }
+    .meta-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: 1.6rem; }
+  }
+
+  .green-card {
+    background: #f0f7f1;
+    border-radius: 14px;
+    border: 1px solid #c5dfc8;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .green-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .green-text {
+    font-size: 0.85rem;
+    color: #3d5c42;
+    line-height: 1.9;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-left: 0.4rem;
+  }
+
+  .tag-fixed { background: #e8f0e9; color: var(--sage-dark); }
+  .tag-custom { background: var(--gold-light); color: #7a5c1a; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">RevoriaFit · Flippa Vault · Playbook</div>
+  <h1>Winning Product Research<br>& Store Setup</h1>
+  <p>A complete repeatable system — from zero to a live product page, ready for any niche.</p>
+</div>
+
+<div class="meta-strip">
+  <div class="meta-item">
+    <div class="meta-label">Task Type</div>
+    <div class="meta-value">Product Research</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">Niche</div>
+    <div class="meta-value">Wellness · Women</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">Target Market</div>
+    <div class="meta-value">🇺🇸 United States</div>
+  </div>
+  <div class="meta-item">
+    <div class="meta-label">Free Tools Used</div>
+    <div class="meta-value">Google Trends · FB Ads · CJ</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- 1. Starting Point -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">Starting Point</div>
+      <div class="section-subtitle">What you need before you begin</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ Prerequisites</div>
+    <ul>
+      <li>Shopify store connected to a custom domain</li>
+      <li>CJdropshipping or Zendrop account</li>
+      <li>Clear niche definition and target customer profile</li>
+      <li>Defined target market (US in this case)</li>
+      <li>Clear monthly budget (Shopify + supplier fees)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ What Makes a Winning Product</div>
+    <p>Winning product = <strong>Real demand + Reasonable competition + Sufficient margin + Shippable + Brand-aligned</strong></p>
+  </div>
+
+  <!-- 2. Validation Checklist -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">Validation Checklist</div>
+      <div class="section-subtitle">10 criteria across 5 pillars</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">📈 Demand & Trend</div>
+      <ul>
+        <li>Google Trends — rising or stable line</li>
+        <li>Amazon — 500+ reviews minimum</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">📣 Ads & Competition</div>
+      <ul>
+        <li>Facebook Ad Library — active ads running</li>
+        <li>Reasonable competition — no Walmart/Target dominance</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">📦 Product Itself</div>
+      <ul>
+        <li>Solves a clear, tangible problem</li>
+        <li>Explainable in a 30-second video</li>
+        <li>Selling price in the $25–$75 range</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🚚 Logistics</div>
+      <ul>
+        <li>US shipping under $16</li>
+        <li>Supplier rated 4.5+ on CJ/Zendrop</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💚 Brand Fit</div>
+    <p>The product speaks directly to your target customer and fits the store's aesthetic and values.</p>
+  </div>
+
+  <div class="green-card">
+    <div class="green-title">Final Verdict:</div>
+    <div class="green-text">
+      🚀 8–10 passed = Go for it &nbsp;|&nbsp;
+      🟡 5–7 passed = Investigate further &nbsp;|&nbsp;
+      🛑 Under 5 = Move on
+    </div>
+  </div>
+
+  <!-- 3. Research Steps -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Research Steps — In Order</div>
+      <div class="section-subtitle">Follow this exact sequence every time</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🔍</div>
+    <div class="step-body">
+      <div class="step-title">Step 1 — Validate Demand on Amazon</div>
+      <div class="step-desc">Search amazon.com (not .fr or .co.uk) for your product. Check review count, Best Seller badge, and total results shown at the top of the page. 500+ reviews = real demand. 2,000+ bought last month = strong signal.</div>
+      <span class="step-tool">amazon.com</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">📈</div>
+    <div class="step-body">
+      <div class="step-title">Step 2 — Check the Trend</div>
+      <div class="step-desc">Google Trends → United States → Past 12 months. The line must be rising or stable. A declining trend = avoid the product.</div>
+      <span class="step-tool">Google Trends</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">📣</div>
+    <div class="step-body">
+      <div class="step-title">Step 3 — Check for Active Ads</div>
+      <div class="step-desc">Facebook Ad Library → United States → All Ads → Search product name. Active ads = someone is profiting. Check the size of advertising pages — small pages = opportunity, not saturation.</div>
+      <span class="step-tool">facebook.com/ads/library</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">💰</div>
+    <div class="step-body">
+      <div class="step-title">Step 4 — Calculate Margin on CJ or Zendrop</div>
+      <div class="step-desc">Find the product and calculate: product cost + US shipping = total cost. Target: 35%+ profit margin after ad spend. Always check multiple search terms if the first result looks too cheap or too expensive.</div>
+      <span class="step-tool">CJdropshipping</span>
+      <span class="step-tool">Zendrop</span>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🎯</div>
+    <div class="step-body">
+      <div class="step-title">Step 5 — Evaluate Brand Fit</div>
+      <div class="step-desc">Does the product speak to your target customer? Does it fit your store's visual identity? Can it be shown in a lifestyle photo or video that resonates emotionally?</div>
+      <span class="step-tool">Brand Check</span>
+    </div>
+  </div>
+
+  <!-- 4. Pricing -->
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Setting the Right Price</div>
+      <div class="section-subtitle">The correct formula</div>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div class="formula-label">Pricing Formula</div>
+    <div class="formula-main">
+      Product cost + Shipping = <span class="formula-highlight">X</span><br>
+      X + Estimated ad cost ($8–12) = <span class="formula-highlight">True Cost</span><br>
+      Selling Price = True Cost × 1.6 minimum
+    </div>
+  </div>
+
+  <div class="formula" style="background: #2a4a2e;">
+    <div class="formula-label">Break Even Point</div>
+    <div class="formula-main">
+      Break Even = Selling Price − (Product + Shipping cost)<br>
+      <span class="formula-highlight">This is the maximum you can spend on ads per sale without losing money</span>
+    </div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">Pricing Decision</div>
+    <div class="decision-text">Always use psychological pricing: $49.99 instead of $50, $39.99 instead of $40</div>
+    <div class="decision-reason">Customers perceive they paid less — this increases conversion rate</div>
+  </div>
+
+  <!-- 5. Supplier -->
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div>
+      <div class="section-title">Choosing the Right Supplier</div>
+      <div class="section-subtitle">CJ vs Zendrop</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">CJdropshipping</div>
+      <ul>
+        <li>100% free ✅</li>
+        <li>Wide product selection</li>
+        <li>7–15 day US shipping</li>
+        <li>Best for getting started</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Zendrop</div>
+      <ul>
+        <li>$39–79/month</li>
+        <li>Professional photos ready ✅</li>
+        <li>US Warehouse = 3–5 days ✅</li>
+        <li>Fewer complaints = better reviews ✅</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">When to Choose Zendrop</div>
+    <div class="decision-text">When professional photos + faster shipping justify the monthly cost</div>
+    <div class="decision-reason">Investing in quality reduces customer complaints and increases store value on Flippa</div>
+  </div>
+
+  <!-- 6. Product Page -->
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div>
+      <div class="section-title">Writing the Product Page</div>
+      <div class="section-subtitle">The right structure for a converting description</div>
+    </div>
+  </div>
+
+  <div class="warning-card">
+    <div class="warning-label">Avoid These Mistakes</div>
+    <div class="warning-text">
+      ❌ Never copy the supplier's description — it's written for a catalog, not a customer<br>
+      ❌ Never use technical names unknown to the average American buyer<br>
+      ❌ Never be cold and clinical — selling is emotional
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ Ideal Description Structure</div>
+    <ul>
+      <li><strong>Hook:</strong> A question that directly touches the problem</li>
+      <li><strong>Promise:</strong> The solution the product delivers</li>
+      <li><strong>How it works:</strong> Simple mechanism explanation</li>
+      <li><strong>What's included:</strong> Set contents</li>
+      <li><strong>Benefits list:</strong> Tangible results with ✦ bullets</li>
+      <li><strong>How to use:</strong> Simple instructions</li>
+      <li><strong>Who it's for:</strong> Name the target customer directly</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✦ Right Tone for a Women's Wellness Brand</div>
+    <p>Strong + feminine + clean + mildly scientific — not dramatic, not coldly medical. Speak to the woman directly, like a friend who truly understands her.</p>
+  </div>
+
+  <!-- 7. Store Setup -->
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div>
+      <div class="section-title">Setting Up the Shopify Store</div>
+      <div class="section-subtitle">The correct order</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🎨</div>
+    <div class="step-body">
+      <div class="step-title">Choose a Theme</div>
+      <div class="step-desc">For a wellness brand: <strong>Craft</strong> (feminine + premium feel) or <strong>Dawn</strong> (minimalist + fast). Craft is better for a brand selling an experience, not just a product.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🤖</div>
+    <div class="step-body">
+      <div class="step-title">Use the AI Store Builder Prompt</div>
+      <div class="step-desc">Use the custom prompt for your brand to personalize the store quickly via Shopify's AI builder — saves hours of manual design work.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">📦</div>
+    <div class="step-body">
+      <div class="step-title">Add the Hero Product First</div>
+      <div class="step-desc">Always add the first product before anything else — an empty store has no meaning. The hero product is the heart everything else is built around.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 8. Key Decisions -->
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div>
+      <div class="section-title">Key Decisions Learned</div>
+      <div class="section-subtitle">Real lessons from the process</div>
+    </div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">Decision: CJ vs Zendrop</div>
+    <div class="decision-text">If the product is available on both — compare full cost (product + shipping) and photo quality</div>
+    <div class="decision-reason">A great product photo is half the sale in dropshipping, especially for women who buy a feeling</div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">Decision: Set vs Single Product</div>
+    <div class="decision-text">Always prefer the Set over a single item</div>
+    <div class="decision-reason">Higher selling price + greater perceived value + better profit margin</div>
+  </div>
+
+  <div class="decision-card">
+    <div class="decision-label">Decision: When to Drop a Product</div>
+    <div class="decision-text">If shipping costs more than the product itself = red flag</div>
+    <div class="decision-reason">Search the same product with different keywords, or look for a US warehouse option</div>
+  </div>
+
+  <div class="warning-card">
+    <div class="warning-label">What Didn't Work</div>
+    <div class="warning-text">
+      ❌ Searching Amazon.fr instead of .com — numbers are completely different<br>
+      ❌ Choosing a product under $3 — low quality = high complaints<br>
+      ❌ Using the supplier description directly — written for a catalog<br>
+      ❌ Relying on one search term on CJ — always try multiple keywords
+    </div>
+  </div>
+
+  <!-- 9. Ready-to-Use Prompts -->
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div>
+      <div class="section-title">Ready-to-Use Prompts</div>
+      <div class="section-subtitle">Copy into a new chat</div>
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Prompt — Product Research</div>
+    <div class="prompt-text">
+      I have a Shopify dropshipping store called [Store Name] in the [niche] niche, targeting American women.<br><br>
+      Help me find a winning product using only these free tools: Google Trends, Facebook Ad Library, and [CJ/Zendrop].<br><br>
+      Target customer: [customer description]<br>
+      Market: US<br>
+      Target selling price range: $[X]–$[Y]<br><br>
+      Walk me through it step by step: first validate demand on Amazon, then Trends, then Ads, then cost and margin. At each step, tell me exactly what to search and how to interpret the results.
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Prompt — Product Description</div>
+    <div class="prompt-text">
+      Write a product description for [Product Name] for the store [Store Name].<br><br>
+      Brand identity: [brief brand description]<br>
+      Target customer: [customer description]<br>
+      Problem it solves: [the problem]<br>
+      What's included: [set contents]<br><br>
+      Tone: strong + feminine + clean — speak directly to the woman, touch the problem, deliver the solution, list tangible results. Not dramatic, not coldly medical.
+    </div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Prompt — Shopify AI Store Builder</div>
+    <div class="prompt-text">
+      I'm building a wellness and fitness recovery store for women called [Store Name]. The brand is clean, feminine, and empowering — not loud or aggressive.<br><br>
+      The color palette should feel calm and natural: [colors]. Avoid bright colors or generic pink.<br><br>
+      The store sells [niche] products — starting with [hero product].<br><br>
+      I want: a hero section with a strong headline and a "Shop Now" button, a clean product grid, minimal navigation, and a feminine but powerful overall feel — like a premium wellness brand. Fonts should be elegant and modern. Layout should be spacious and breathable.
+    </div>
+  </div>
+
+  <!-- 10. Fixed vs Custom -->
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <div class="section-title">What Stays vs What Changes</div>
+      <div class="section-subtitle">For every new product</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="green-card">
+      <div class="green-title">Always Stays the Same <span class="tag tag-fixed">FIXED</span></div>
+      <div class="green-text">
+        ✦ Research step order<br>
+        ✦ The 10 checklist criteria<br>
+        ✦ Pricing formula<br>
+        ✦ Description structure<br>
+        ✦ Brand tone and voice<br>
+        ✦ Set over single product preference
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Changes for Each Product <span class="tag tag-custom">CUSTOM</span></div>
+      <ul>
+        <li>Search keywords per tool</li>
+        <li>Chosen supplier (CJ or Zendrop)</li>
+        <li>Selling price and margin</li>
+        <li>Description content</li>
+        <li>Available color variants</li>
+        <li>The problem the product solves</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="formula">
+    <div class="formula-label">The Entire Playbook in One Line</div>
+    <div class="formula-main">
+      Amazon → Google Trends → FB Ads → CJ/Zendrop → Checklist → Pricing → Description → Shopify
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
